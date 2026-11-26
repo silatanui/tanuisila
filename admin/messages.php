@@ -63,17 +63,31 @@ if (isset($_GET['mark_all_read'])) {
 
 // Fetch all messages
 $messages = $pdo->query('SELECT * FROM `messages` ORDER BY id DESC')->fetchAll(PDO::FETCH_ASSOC);
+$viewId = isset($_GET['view']) ? (int)$_GET['view'] : 0;
 
 // Calculate Stats
 $totalCount  = count($messages);
 $unreadCount = 0;
 $readCount   = 0;
+$messagesPayload = [];
 foreach ($messages as $m) {
     if (empty($m['is_read'])) {
         $unreadCount++;
     } else {
         $readCount++;
     }
+    $replySubject = 'Re: ' . ($m['subject'] ?: 'Inquiry regarding Tanui Sila portfolio');
+    $replyBody = "Hi " . ($m['name'] ?? '') . ",\n\nThank you for reaching out.\n\nBest regards,\nTanui Sila";
+    $messagesPayload[(int)$m['id']] = [
+        'id' => (int)$m['id'],
+        'name' => (string)($m['name'] ?? ''),
+        'email' => (string)($m['email'] ?? ''),
+        'subject' => (string)($m['subject'] ?? ''),
+        'message' => (string)($m['message'] ?? ''),
+        'is_read' => !empty($m['is_read']),
+        'created_at' => (string)($m['created_at'] ?? ''),
+        'mailto' => 'mailto:' . rawurlencode((string)($m['email'] ?? '')) . '?subject=' . rawurlencode($replySubject) . '&body=' . rawurlencode($replyBody),
+    ];
 }
 ?>
 <!doctype html>
@@ -214,13 +228,143 @@ foreach ($messages as $m) {
       flex-shrink: 0;
     }
     .message-body {
-      font-size: 0.95rem;
-      line-height: 1.6;
+      font-size: 0.98rem;
+      line-height: 1.7;
       color: var(--text);
       white-space: pre-wrap;
-      background: var(--soft-bg);
-      padding: 16px;
-      border: 1px solid var(--light-gray);
+      word-break: break-word;
+      background: var(--bg, #f8fafc);
+      padding: 20px;
+      border: 1px solid var(--line);
+      max-height: 50vh;
+      overflow-y: auto;
+    }
+    .msg-preview-btn {
+      background: none;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      font: inherit;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      display: block;
+      width: 100%;
+      line-height: 1.45;
+    }
+    .msg-preview-btn:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+    .msg-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 9999;
+    }
+    .msg-modal-backdrop.is-open {
+      display: flex;
+    }
+    .msg-modal {
+      background: var(--panel, #ffffff);
+      border: 1px solid var(--line);
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+    }
+    .msg-modal__head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .msg-modal__sender {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    .msg-modal__title {
+      margin: 0 0 4px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-word;
+    }
+    .msg-modal__meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      align-items: center;
+    }
+    .msg-modal__meta a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .msg-modal__meta a:hover {
+      text-decoration: underline;
+    }
+    .msg-modal__close {
+      background: none;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      width: 36px;
+      height: 36px;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .msg-modal__close:hover {
+      color: var(--text);
+      border-color: var(--text);
+    }
+    .msg-modal__content {
+      padding: 20px 24px;
+      overflow-y: auto;
+    }
+    .msg-modal__subject {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .msg-modal__subject-val {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 16px;
+      word-break: break-word;
+    }
+    .msg-modal__foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 16px 24px;
+      border-top: 1px solid var(--line);
+      background: var(--panel-alt);
+    }
+    .msg-modal__actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
     }
   </style>
 </head>
@@ -324,17 +468,29 @@ foreach ($messages as $m) {
                   $replySubject = 'Re: ' . ($msg['subject'] ?: 'Inquiry regarding Tanui Sila portfolio');
                   $replyBody = "Hi " . ($msg['name'] ?? '') . ",\n\nThank you for reaching out.\n\nBest regards,\nTanui Sila";
                   $mailtoUrl = 'mailto:' . rawurlencode($msg['email']) . '?subject=' . rawurlencode($replySubject) . '&body=' . rawurlencode($replyBody);
-                  $preview = (string)($msg['message'] ?? '');
+                  $preview = trim((string)($msg['message'] ?? ''));
+                  if (function_exists('mb_strlen') && mb_strlen($preview) > 100) {
+                      $shortPreview = mb_substr($preview, 0, 97) . '…';
+                  } elseif (strlen($preview) > 100) {
+                      $shortPreview = substr($preview, 0, 97) . '…';
+                  } else {
+                      $shortPreview = $preview;
+                  }
                   $dateTs = !empty($msg['created_at']) ? strtotime($msg['created_at']) : 0;
                 ?>
                   <tr>
                     <td><strong><?php echo htmlspecialchars($msg['name']); ?></strong></td>
                     <td><a href="mailto:<?php echo htmlspecialchars($msg['email']); ?>" style="color:var(--primary);"><?php echo htmlspecialchars($msg['email']); ?></a></td>
                     <td><?php echo htmlspecialchars($msg['subject'] ?: '—'); ?></td>
-                    <td><?php echo htmlspecialchars(strlen($preview) > 100 ? substr($preview, 0, 97) . '…' : $preview); ?></td>
+                    <td>
+                      <button type="button" class="msg-preview-btn" data-view-msg="<?php echo (int)$msg['id']; ?>" title="Click to read full message">
+                        <?php echo htmlspecialchars($shortPreview !== '' ? $shortPreview : '(empty message)'); ?>
+                      </button>
+                    </td>
                     <td><span class="status-pill <?php echo $isRead ? 'read' : 'unread'; ?>"><?php echo $isRead ? 'Read' : 'Unread'; ?></span></td>
                     <td data-order="<?php echo (int)$dateTs; ?>"><?php echo htmlspecialchars($msg['created_at']); ?></td>
                     <td class="actions-cell">
+                      <button type="button" class="btn small" data-view-msg="<?php echo (int)$msg['id']; ?>" title="Read full message"><i class="fa-solid fa-eye"></i></button>
                       <a href="<?php echo htmlspecialchars($mailtoUrl); ?>" class="btn small primary" title="Reply"><i class="fa-solid fa-reply"></i></a>
                       <?php if (!$isRead): ?>
                         <a href="messages.php?mark_read=<?php echo (int)$msg['id']; ?>" class="btn small" title="Mark read"><i class="fa-solid fa-check"></i></a>
@@ -354,21 +510,141 @@ foreach ($messages as $m) {
     </main>
   </div>
 
+  <!-- Full Message Reader Modal -->
+  <div class="msg-modal-backdrop" id="msg-modal" role="dialog" aria-modal="true" aria-labelledby="msg-modal-sender" hidden>
+    <div class="msg-modal">
+      <div class="msg-modal__head">
+        <div class="msg-modal__sender">
+          <div class="avatar-circle" id="msg-modal-avatar">?</div>
+          <div>
+            <h2 class="msg-modal__title" id="msg-modal-sender">Sender</h2>
+            <div class="msg-modal__meta">
+              <a href="#" id="msg-modal-email"></a>
+              <span id="msg-modal-date"></span>
+              <span class="status-pill" id="msg-modal-status"></span>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="msg-modal__close" id="msg-modal-close" aria-label="Close message">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="msg-modal__content">
+        <div class="msg-modal__subject">Subject</div>
+        <p class="msg-modal__subject-val" id="msg-modal-subject"></p>
+        <div class="msg-modal__subject">Message</div>
+        <div class="message-body" id="msg-modal-body"></div>
+      </div>
+      <div class="msg-modal__foot">
+        <div class="msg-modal__actions">
+          <a href="#" class="btn small primary" id="msg-modal-reply"><i class="fa-solid fa-reply"></i> Reply</a>
+          <a href="#" class="btn small" id="msg-modal-toggle-read"></a>
+          <a href="#" class="btn small danger" id="msg-modal-delete"><i class="fa-solid fa-trash"></i> Delete</a>
+        </div>
+        <button type="button" class="btn small" id="msg-modal-close-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
   <?php adminDataTablesFooter(); ?>
   <script>
+    window.__ADMIN_MESSAGES = <?php echo json_encode($messagesPayload, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP); ?>;
+    window.__INITIAL_VIEW_MSG = <?php echo (int)$viewId; ?>;
+  </script>
+  <script>
     (function () {
-      if (!window.jQuery || !jQuery.fn.DataTable) return;
-      var table = jQuery('#messages-table');
-      if (!table.length || !jQuery.fn.DataTable.isDataTable(table)) return;
-      var dt = table.DataTable();
-      document.querySelectorAll('[data-msg-filter]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          document.querySelectorAll('.filter-tabs .tab-btn').forEach(function (b) { b.classList.remove('active'); });
-          btn.classList.add('active');
-          var val = btn.getAttribute('data-msg-filter') || 'all';
-          dt.column(4).search(val === 'all' ? '' : '^' + val + '$', true, false).draw();
-        });
+      if (window.jQuery && jQuery.fn.DataTable) {
+        var table = jQuery('#messages-table');
+        if (table.length && jQuery.fn.DataTable.isDataTable(table)) {
+          var dt = table.DataTable();
+          document.querySelectorAll('[data-msg-filter]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              document.querySelectorAll('.filter-tabs .tab-btn').forEach(function (b) { b.classList.remove('active'); });
+              btn.classList.add('active');
+              var val = btn.getAttribute('data-msg-filter') || 'all';
+              dt.column(4).search(val === 'all' ? '' : '^' + val + '$', true, false).draw();
+            });
+          });
+        }
+      }
+
+      var modal = document.getElementById('msg-modal');
+      var messagesMap = window.__ADMIN_MESSAGES || {};
+      if (!modal) return;
+
+      var avatarEl = document.getElementById('msg-modal-avatar');
+      var senderEl = document.getElementById('msg-modal-sender');
+      var emailEl = document.getElementById('msg-modal-email');
+      var dateEl = document.getElementById('msg-modal-date');
+      var statusEl = document.getElementById('msg-modal-status');
+      var subjectEl = document.getElementById('msg-modal-subject');
+      var bodyEl = document.getElementById('msg-modal-body');
+      var replyEl = document.getElementById('msg-modal-reply');
+      var toggleReadEl = document.getElementById('msg-modal-toggle-read');
+      var deleteEl = document.getElementById('msg-modal-delete');
+
+      function openMessage(id) {
+        var m = messagesMap[String(id)] || messagesMap[id];
+        if (!m) return;
+
+        var name = (m.name || 'Visitor').trim();
+        avatarEl.textContent = name ? name.charAt(0).toUpperCase() : '?';
+        senderEl.textContent = name;
+        emailEl.textContent = m.email || '';
+        emailEl.href = m.email ? ('mailto:' + m.email) : '#';
+        dateEl.textContent = m.created_at || '';
+
+        statusEl.textContent = m.is_read ? 'Read' : 'Unread';
+        statusEl.className = 'status-pill ' + (m.is_read ? 'read' : 'unread');
+
+        subjectEl.textContent = m.subject || '(no subject)';
+        bodyEl.textContent = m.message || '(empty message)';
+
+        replyEl.href = m.mailto || '#';
+        if (m.is_read) {
+          toggleReadEl.href = 'messages.php?mark_unread=' + m.id;
+          toggleReadEl.innerHTML = '<i class="fa-solid fa-envelope"></i> Mark Unread';
+        } else {
+          toggleReadEl.href = 'messages.php?mark_read=' + m.id;
+          toggleReadEl.innerHTML = '<i class="fa-solid fa-check"></i> Mark Read';
+        }
+        deleteEl.href = 'messages.php?delete=' + m.id;
+        deleteEl.onclick = function () {
+          return confirm('Delete message from ' + name + '?');
+        };
+
+        modal.removeAttribute('hidden');
+        modal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeMessage() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('hidden', '');
+        document.body.style.overflow = '';
+      }
+
+      document.addEventListener('click', function (e) {
+        var trigger = e.target.closest('[data-view-msg]');
+        if (trigger) {
+          e.preventDefault();
+          openMessage(trigger.getAttribute('data-view-msg'));
+          return;
+        }
+        if (e.target === modal || e.target.closest('#msg-modal-close') || e.target.closest('#msg-modal-close-btn')) {
+          closeMessage();
+        }
       });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+          closeMessage();
+        }
+      });
+
+      if (window.__INITIAL_VIEW_MSG > 0) {
+        openMessage(window.__INITIAL_VIEW_MSG);
+      }
     })();
   </script>
 </body>

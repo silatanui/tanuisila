@@ -483,11 +483,13 @@ $chartPayload = [
             <ul class="dash-feed">
               <?php foreach ($recentMessages as $m): ?>
                 <li class="dash-feed__item<?php echo empty($m['is_read']) ? ' is-unread' : ''; ?>">
-                  <div>
-                    <strong><?php echo htmlspecialchars($m['name']); ?></strong>
-                    <span><?php echo htmlspecialchars($m['subject'] ?: '(no subject)'); ?></span>
-                  </div>
-                  <time><?php echo !empty($m['created_at']) ? date('M j', strtotime($m['created_at'])) : ''; ?></time>
+                  <a href="messages.php?view=<?php echo (int) $m['id']; ?>" style="display:flex; justify-content:space-between; align-items:center; gap:12px; width:100%; text-decoration:none; color:inherit;">
+                    <div>
+                      <strong><?php echo htmlspecialchars($m['name']); ?></strong>
+                      <span><?php echo htmlspecialchars($m['subject'] ?: '(no subject)'); ?></span>
+                    </div>
+                    <time><?php echo !empty($m['created_at']) ? date('M j', strtotime($m['created_at'])) : ''; ?></time>
+                  </a>
                 </li>
               <?php endforeach; ?>
             </ul>
