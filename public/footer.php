@@ -8,20 +8,20 @@
         <!-- COLUMN 1: CORPORATE IDENTITY BRAND -->
         <div style="display: flex; flex-direction: column; gap: 14px; align-items: flex-start;">
           <div style="display: flex; align-items: center; gap: 12px;">
-            <img src="<?php echo htmlspecialchars(appUrl($logoFile)); ?>" alt="Branding Logo" class="footer-logo" style="width: 40px; height: 40px; object-fit: contain; padding: 4px; background: #fff; border: 1px solid var(--light-gray);">
-            <div style="line-height: 1.2;">
-              <h4 class="brand-name" style="margin: 0; font-size: 1.05rem; font-weight: 800; color: var(--text); letter-spacing: -0.04em;"><?php echo htmlspecialchars($settings['site_title'] ?? $profile['full_name']); ?></h4>
-              <small style="color: var(--muted); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;">Computer Scientist</small>
+            <img src="<?php echo htmlspecialchars(appUrl($logoFile)); ?>" alt="Branding Logo" class="footer-logo" style="width: 40px; height: 40px; object-fit: contain; padding: 4px; background: var(--soft-bg); border: 1px solid var(--light-gray);">
+            <div style="line-height: 1.25;">
+              <p class="brand-name" style="margin: 0; font-size: 1.05rem; font-weight: 800; color: var(--text); letter-spacing: -0.04em;"><?php echo htmlspecialchars($settings['site_title'] ?? $profile['full_name']); ?></p>
+              <small style="color: var(--muted); font-size: 0.78rem; font-weight: 500;">Computer Scientist</small>
             </div>
           </div>
           <p class="footer-brand-copy" style="margin: 0; font-size: 0.88rem; color: var(--muted); max-width: 320px; line-height: 1.5;">
-            Theoretical foundations meeting robust enterprise software implementations.
+            Computer science research and production software engineering.
           </p>
         </div>
 
         <!-- COLUMN 2: INTERNAL LINKS SITE INDEX -->
         <div>
-          <h5 style="margin:0 0 12px; font-size:0.7rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color: var(--muted);">Site</h5>
+          <p style="margin:0 0 12px; font-size:0.82rem; font-weight:700; color: var(--muted);">Site</p>
           <ul class="footer-links-list" style="list-style:none; padding:0; margin:0; display:grid; gap:8px; font-size:0.88rem; font-weight:500;">
             <li><a href="<?php echo appUrl('index.php'); ?>" style="color: var(--text); text-decoration:none;">Home</a></li>
             <li><a href="<?php echo appUrl('about.php'); ?>" style="color: var(--text); text-decoration:none;">About</a></li>
@@ -33,7 +33,7 @@
 
         <!-- COLUMN 3: MORE DIRECT LINKS INDEX -->
         <div>
-          <h5 style="margin:0 0 12px; font-size:0.7rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color: var(--muted);">Explore</h5>
+          <p style="margin:0 0 12px; font-size:0.82rem; font-weight:700; color: var(--muted);">Explore</p>
           <ul class="footer-links-list" style="list-style:none; padding:0; margin:0; display:grid; gap:8px; font-size:0.88rem; font-weight:500;">
             <li><a href="<?php echo appUrl('lab.php'); ?>" style="color: var(--text); text-decoration:none;">Lab</a></li>
             <li><a href="<?php echo appUrl('saas.php'); ?>" style="color: var(--text); text-decoration:none;">SaaS</a></li>
@@ -46,8 +46,13 @@
       </div>
 
   <!-- BOTTOM BRANDING DIVIDERS -->
-  <div style="border-top:1px solid var(--light-gray); padding-top:20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; font-size:0.78rem; font-weight:500; color: var(--muted); width: 100%;">
-    <p style="margin:0;">© <?php echo date('Y'); ?> <?php echo htmlspecialchars($settings['site_title'] ?? $profile['full_name']); ?>. All rights reserved. · Updated <?php echo date('M Y'); ?> · <a href="<?php echo appUrl('feed.php'); ?>" style="color:inherit;text-decoration:underline;">RSS</a> · <a href="<?php echo appUrl('colophon.php'); ?>" style="color:inherit;text-decoration:underline;">Colophon</a></p>
+  <div style="border-top:1px solid var(--light-gray); padding-top:20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; font-size:0.8rem; font-weight:500; color: var(--muted); width: 100%;">
+    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:16px;">
+      <span>© <?php echo date('Y'); ?> <?php echo htmlspecialchars($settings['site_title'] ?? $profile['full_name']); ?></span>
+      <span>Updated <?php echo date('M Y'); ?></span>
+      <a href="<?php echo appUrl('feed.php'); ?>" style="color:inherit;text-decoration:underline;">RSS</a>
+      <a href="<?php echo appUrl('colophon.php'); ?>" style="color:inherit;text-decoration:underline;">Colophon</a>
+    </div>
     <div style="display:flex; gap:16px; align-items:center;">
       <?php if (!empty($profile['github'])): ?>
         <a href="<?php echo htmlspecialchars($profile['github']); ?>" target="_blank" rel="noopener noreferrer" style="text-decoration:none;"><i class="fa-brands fa-github" style="font-size:1.05rem; color:var(--text);"></i></a>

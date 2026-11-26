@@ -135,7 +135,7 @@ function bl_views_label(int $views): string {
                 <?php if (!empty($latest['excerpt'])): ?>
                   <p class="bl-hub-feature__excerpt"><?php echo htmlspecialchars($latest['excerpt'], ENT_QUOTES, 'UTF-8'); ?></p>
                 <?php endif; ?>
-                <a class="bl-hub-more" href="<?php echo htmlspecialchars($latestHref, ENT_QUOTES, 'UTF-8'); ?>">Read more</a>
+                <a class="bl-hub-more" href="<?php echo htmlspecialchars($latestHref, ENT_QUOTES, 'UTF-8'); ?>">Read article</a>
               </div>
             </article>
           </div>
@@ -290,7 +290,7 @@ function bl_views_label(int $views): string {
                 <?php if (!empty($post['excerpt'])): ?>
                   <p class="bl-hub-card__excerpt"><?php echo htmlspecialchars($post['excerpt'], ENT_QUOTES, 'UTF-8'); ?></p>
                 <?php endif; ?>
-                <a class="bl-hub-more" href="<?php echo htmlspecialchars($href, ENT_QUOTES, 'UTF-8'); ?>">Read more</a>
+                <a class="bl-hub-more" href="<?php echo htmlspecialchars($href, ENT_QUOTES, 'UTF-8'); ?>">Read article</a>
               </div>
             </article>
           <?php endforeach; ?>

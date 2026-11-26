@@ -1,3 +1,4 @@
+/* Hallmark · v2.0.0 · built: the project · redesign: polish · genre: editorial */
 /* Extra personal-site surfaces (Now, Lab, SaaS, tools, widgets) */
 
 /* ── Shared missing-image placeholder ───────────────────────── */
@@ -10,9 +11,9 @@
   height: 100%;
   min-height: inherit;
   overflow: hidden;
-  background: #f8fafc;
-  color: #94a3b8;
-  border: 1px solid #e2e8f0;
+  background: var(--bg);
+  color: var(--muted);
+  border: 1px solid var(--light-gray);
   isolation: isolate;
 }
 
@@ -733,10 +734,6 @@
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.proj-carousel:hover .proj-carousel__slide.is-active img {
-  transform: scale(1.03);
-}
-
 .proj-carousel__nav {
   position: absolute;
   top: 50%;
@@ -745,13 +742,13 @@
   width: 34px;
   height: 34px;
   border: 1px solid rgba(255, 255, 255, 0.28);
-  background: rgba(15, 23, 42, 0.55);
-  color: #fff;
+  background: rgba(15, 23, 42, 0.72);
+  color: var(--on-accent);
   display: grid;
   place-items: center;
   cursor: pointer;
-  opacity: 0;
-  transition: opacity 0.2s ease, background 0.2s ease;
+  opacity: 0.9;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
   border-radius: 999px !important;
 }
 
@@ -1514,13 +1511,12 @@
 }
 
 .bl-hub-card__tags span {
-  font-size: 0.68rem;
-  font-weight: 700;
+  font-size: 0.74rem;
+  font-weight: 600;
   color: var(--text);
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(255, 255, 255, 0.95);
+  background: var(--soft-bg);
+  border: 1px solid var(--light-gray);
   padding: 4px 8px;
-  backdrop-filter: blur(4px);
 }
 
 .bl-hub-card__body {
@@ -2011,6 +2007,7 @@
   overflow: hidden;
   border: 1px solid #1e293b;
   background: #0f172a;
+  color: var(--footer-dark-ink);
 }
 
 .bp-codeblock__bar {
@@ -2020,6 +2017,7 @@
   gap: 12px;
   padding: 8px 12px;
   background: #1e293b;
+  color: var(--footer-dark-ink);
   border-bottom: 1px solid #334155;
 }
 
@@ -2358,7 +2356,8 @@
 
 .bp-field input:focus,
 .bp-field textarea:focus {
-  border-color: rgba(234, 88, 12, 0.55);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .bp-field textarea {
@@ -3892,8 +3891,8 @@
 }
 
 .sk-search__field input:focus {
-  border-color: rgba(234, 88, 12, 0.45);
-  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.12);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .sk-search__status {

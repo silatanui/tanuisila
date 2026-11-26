@@ -40,7 +40,6 @@ $latestEdu = is_array($education ?? null) && !empty($education) ? $education[0] 
       </div>
 
       <div class="ab-hero__copy">
-        <p class="ab-hero__eyebrow">About</p>
         <h1 class="ab-hero__name brand-name"><?php echo htmlspecialchars($displayName, ENT_QUOTES, 'UTF-8'); ?></h1>
         <p class="ab-hero__role"><?php echo htmlspecialchars($headline, ENT_QUOTES, 'UTF-8'); ?></p>
         <p class="ab-hero__lede">
@@ -117,9 +116,8 @@ $latestEdu = is_array($education ?? null) && !empty($education) ? $education[0] 
   <section class="ab-path">
     <div class="container">
       <div class="ab-path__head">
-        <p class="ab-focus__eyebrow">Path</p>
         <h2 class="ab-focus__title">Where the work comes from</h2>
-        <p class="ab-focus__lede">Snapshots from education and experience - open either timeline for the full story.</p>
+        <p class="ab-focus__lede">Snapshots from education and experience. Open either timeline for the full record.</p>
       </div>
 
       <div class="ab-path__grid">
@@ -136,7 +134,7 @@ $latestEdu = is_array($education ?? null) && !empty($education) ? $education[0] 
                 <em><?php echo htmlspecialchars($eduWhen, ENT_QUOTES, 'UTF-8'); ?></em>
               <?php endif; ?>
             </span>
-            <span class="ab-path__go">Full education timeline →</span>
+            <span class="ab-path__go">Full education timeline</span>
           </a>
         <?php endif; ?>
 
@@ -156,7 +154,7 @@ $latestEdu = is_array($education ?? null) && !empty($education) ? $education[0] 
                 <em><?php echo htmlspecialchars($expWhen, ENT_QUOTES, 'UTF-8'); ?></em>
               <?php endif; ?>
             </span>
-            <span class="ab-path__go">Full experience timeline →</span>
+            <span class="ab-path__go">Full experience timeline</span>
           </a>
         <?php endif; ?>
       </div>
@@ -167,7 +165,6 @@ $latestEdu = is_array($education ?? null) && !empty($education) ? $education[0] 
   <section class="ab-focus">
     <div class="container">
       <div class="ab-focus__head">
-        <p class="ab-focus__eyebrow">Focus</p>
         <h2 class="ab-focus__title">How I spend my craft</h2>
         <p class="ab-focus__lede">Four threads that show up again and again in the work I ship.</p>
       </div>
@@ -220,7 +217,6 @@ $latestEdu = is_array($education ?? null) && !empty($education) ? $education[0] 
   <section class="ab-explore">
     <div class="container">
       <div class="ab-focus__head">
-        <p class="ab-focus__eyebrow">Explore</p>
         <h2 class="ab-focus__title">Keep going from here</h2>
         <p class="ab-focus__lede">The rest of the portfolio is one click away if you want proof, not just a bio.</p>
       </div>

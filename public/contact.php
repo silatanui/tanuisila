@@ -90,15 +90,11 @@ if ($contactLocation === '') {
       <!-- Top Section Header -->
       <div class="contact-header-wrap">
         <div>
-          <div class="contact-status-pill">
-            <span class="status-pulse-dot"></span>
-            Available for Research, Engineering &amp; Collaborations
-          </div>
-          <h2 class="contact-main-heading">
+          <h1 class="contact-main-heading">
             Let's build something purposeful.
-          </h2>
+          </h1>
           <p class="contact-intro">
-            Have a research inquiry, software engineering project, academic collaboration, or technology question? Reach out through the channels below or send a message directly.
+            Available for research, software engineering, and academic collaborations. Reach out through the channels below or send a message directly.
           </p>
         </div>
       </div>
@@ -179,7 +175,7 @@ if ($contactLocation === '') {
         <!-- RIGHT: Interactive Contact Form -->
         <div class="contact-form-shell">
           <div class="form-shell-header">
-            <h3><i class="fa-solid fa-paper-plane" style="color: var(--accent); margin-right: 8px;"></i> Send a Direct Message</h3>
+            <h2 class="form-shell-title"><span class="fa-solid fa-paper-plane" aria-hidden="true" style="color: var(--accent); margin-right: 8px;"></span> Send a Direct Message</h2>
             <p>Fill out the inquiry form below and your message will be dispatched directly to my inbox.</p>
           </div>
 
@@ -365,12 +361,12 @@ if ($contactLocation === '') {
     cursor: pointer;
     font-size: 0.85rem;
     flex-shrink: 0;
-    transition: all 0.15s ease;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
   }
 
   .copy-btn:hover {
     background: var(--text);
-    color: #fff;
+    color: var(--on-accent);
   }
 
   .editorial-channel-card p {
@@ -423,12 +419,12 @@ if ($contactLocation === '') {
     letter-spacing: 0.04em;
     color: var(--text);
     text-decoration: none;
-    transition: all 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
   }
 
   .social-chip:hover {
     background: var(--text);
-    color: #fff;
+    color: var(--on-accent);
     border-color: var(--text);
   }
 
@@ -449,7 +445,8 @@ if ($contactLocation === '') {
     box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
   }
 
-  .form-shell-header h3 {
+  .form-shell-header h3,
+  .form-shell-header .form-shell-title {
     margin: 0 0 6px;
     font-size: 1.35rem;
     letter-spacing: -0.03em;
@@ -544,8 +541,8 @@ if ($contactLocation === '') {
 
   .form-field input:focus,
   .form-field textarea:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.1);
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
 
   .form-submit-row {
@@ -562,14 +559,12 @@ if ($contactLocation === '') {
   .contact-submit-btn {
     padding: 13px 28px;
     background: var(--text);
-    color: #fff;
+    color: var(--on-accent);
     border: 1px solid var(--text);
-    font-weight: 800;
-    font-size: 0.8rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 0.88rem;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
     display: inline-flex;
     align-items: center;
     gap: 10px;

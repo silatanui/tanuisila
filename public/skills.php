@@ -308,7 +308,7 @@ foreach ($skillCatalog as $cat) {
               <?php foreach ($cat['groups'] as $group): ?>
                 <section class="sk-group">
                   <h3 class="sk-group__title">
-                    <i class="fa-solid <?php echo htmlspecialchars($group['icon'], ENT_QUOTES, 'UTF-8'); ?>" aria-hidden="true"></i>
+                    <span class="fa-solid <?php echo htmlspecialchars($group['icon'], ENT_QUOTES, 'UTF-8'); ?>" aria-hidden="true"></span>
                     <?php echo htmlspecialchars($group['title'], ENT_QUOTES, 'UTF-8'); ?>
                   </h3>
                   <ul class="sk-tags">

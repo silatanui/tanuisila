@@ -109,7 +109,7 @@ $eduPath = [
     'title' => 'St Vincent De Paul',
     'place' => 'Karnanin',
     'when' => '2004 - 2013',
-    'result' => 'KCPE · 387 marks',
+    'result' => 'KCPE, 387 marks',
     'icon' => 'fa-school',
   ],
   [
@@ -118,7 +118,7 @@ $eduPath = [
     'title' => 'Chewoyet High School',
     'place' => 'West Pokot',
     'when' => '2014 - 2017',
-    'result' => 'KCSE · B plain · 63 points',
+    'result' => 'KCSE, B plain (63 points)',
     'icon' => 'fa-book-open',
   ],
 ];
@@ -200,7 +200,7 @@ function hp_short(string $text, int $max = 140): string {
     if (strlen($text) <= $max) {
         return $text;
     }
-    return rtrim(substr($text, 0, $max - 3)) . '...';
+    return rtrim(substr($text, 0, $max - 1)) . '…';
 }
 
 function hp_edu_years(array $item): string {
@@ -252,22 +252,17 @@ function hp_exp_when(array $item): string {
     <div class="container hp-hero__inner">
 
       <div class="hp-hero__copy">
-        <p class="hp-hero__role reveal-on-enter">
-          <span class="hp-hero__pulse" aria-hidden="true"></span>
-          Computer Scientist
-        </p>
-
         <h1 class="hp-hero__brand">
           <span class="hp-brand-line"><?php echo htmlspecialchars($profile['full_name']); ?></span>
         </h1>
 
-        <p class="hp-hero__tagline">Building technology with purpose.</p>
+        <p class="hp-hero__tagline">Computer Scientist. Building technology with purpose.</p>
 
         <p class="hp-hero__sub"><?php echo htmlspecialchars($heroSummary); ?></p>
 
         <div class="hp-hero__ctas">
           <a class="hp-cta hp-cta--primary" href="<?php echo appUrl('public/projects.php'); ?>">
-            View Projects <span class="hp-cta-arrow">→</span>
+            View Projects
           </a>
           <a class="hp-cta hp-cta--secondary" href="<?php echo appUrl('public/contact.php'); ?>">
             Get in Touch
@@ -311,50 +306,41 @@ function hp_exp_when(array $item): string {
   <!-- Site map / reflect other pages -->
   <section class="hp-map" aria-label="Explore the portfolio">
     <div class="container">
-      <div class="hp-section-label">
-        <span class="hp-section-label__text">Explore</span>
-      </div>
       <div class="hp-map__head">
-        <h2 class="hp-section-title">The rest of the story, one click away.</h2>
-        <p class="hp-section-lede">Jump into education, experience, skills, writing, and contact - the same pages you will find in the navigation, introduced here with a bit of context.</p>
+        <h2 class="hp-section-title">Explore the portfolio</h2>
+        <p class="hp-section-lede">Jump into education, experience, skills, writing, and contact, the same pages you will find in the navigation.</p>
       </div>
 
       <div class="hp-map__grid">
         <a class="hp-map__item" href="<?php echo appUrl('public/education.php'); ?>">
-          <span class="hp-map__kicker">Academic path</span>
           <strong>Education</strong>
           <span><?php echo max(count($education ?? []), 1); ?> credential<?php echo count($education ?? []) === 1 ? '' : 's'; ?> from foundations to graduate research.</span>
-          <span class="hp-map__go">Open education →</span>
+          <span class="hp-map__go">Open education</span>
         </a>
         <a class="hp-map__item" href="<?php echo appUrl('public/experience.php'); ?>">
-          <span class="hp-map__kicker">Professional path</span>
           <strong>Experience</strong>
           <span><?php echo max(count($experience ?? []), 1); ?> role<?php echo count($experience ?? []) === 1 ? '' : 's'; ?> across teaching, support, and customer success.</span>
-          <span class="hp-map__go">Open experience →</span>
+          <span class="hp-map__go">Open experience</span>
         </a>
         <a class="hp-map__item" href="<?php echo appUrl('public/projects.php'); ?>">
-          <span class="hp-map__kicker">Selected work</span>
           <strong>Projects</strong>
           <span><?php echo max(count($navProjects ?: ($projects ?? [])), 1); ?> live builds with screenshots, stack notes, and launch links.</span>
-          <span class="hp-map__go">Browse projects →</span>
+          <span class="hp-map__go">Browse projects</span>
         </a>
         <a class="hp-map__item" href="<?php echo appUrl('public/skills.php'); ?>">
-          <span class="hp-map__kicker">Toolkit</span>
           <strong>Skills</strong>
           <span><?php echo max(count($skills ?? []), 1); ?> skills spanning languages, data, cloud, and delivery tools.</span>
-          <span class="hp-map__go">View skills →</span>
+          <span class="hp-map__go">View skills</span>
         </a>
         <a class="hp-map__item" href="<?php echo appUrl('blog.php'); ?>">
-          <span class="hp-map__kicker">Writing</span>
           <strong>Blog</strong>
           <span>Notes on reverse engineering, tooling, and how this portfolio is run.</span>
-          <span class="hp-map__go">Read the blog →</span>
+          <span class="hp-map__go">Read the blog</span>
         </a>
         <a class="hp-map__item hp-map__item--accent" href="<?php echo appUrl('public/contact.php'); ?>">
-          <span class="hp-map__kicker">Next step</span>
           <strong>Contact</strong>
           <span>Have a role, collaboration, or question? Send a message.</span>
-          <span class="hp-map__go">Get in touch →</span>
+          <span class="hp-map__go">Get in touch</span>
         </a>
       </div>
     </div>
@@ -364,11 +350,8 @@ function hp_exp_when(array $item): string {
   <section class="hp-paths">
     <div class="container hp-paths__inner">
       <div class="hp-edu-path">
-        <div class="hp-section-label">
-          <span class="hp-section-label__text">Education path</span>
-        </div>
-        <h2 class="hp-path__title">Academic route</h2>
-        <p class="hp-edu-path__lede">Primary to graduate - a clear through-line from foundations to research.</p>
+        <h2 class="hp-path__title">Education</h2>
+        <p class="hp-edu-path__lede">Primary to graduate, from foundations to computer science research.</p>
 
         <div class="hp-edu-board">
           <ol class="hp-edu-track" aria-label="Education path">
@@ -390,15 +373,12 @@ function hp_exp_when(array $item): string {
           </ol>
         </div>
 
-        <a class="hp-text-link" href="<?php echo appUrl('public/education.php'); ?>">Full education timeline <span>→</span></a>
+        <a class="hp-text-link" href="<?php echo appUrl('public/education.php'); ?>">Full education timeline</a>
       </div>
 
       <div class="hp-path__col">
-        <div class="hp-section-label">
-          <span class="hp-section-label__text">Experience</span>
-        </div>
-        <h2 class="hp-path__title">Professional path</h2>
-        <p class="hp-edu-path__lede">A tracker of roles over time - including concurrent work when paths overlapped.</p>
+        <h2 class="hp-path__title">Experience</h2>
+        <p class="hp-edu-path__lede">Roles over time, including concurrent work when positions overlapped.</p>
 
         <div class="hp-gantt" aria-label="Professional experience tracker">
           <div class="hp-gantt__years" aria-hidden="true">
@@ -454,7 +434,7 @@ function hp_exp_when(array $item): string {
           </div>
         </div>
 
-        <a class="hp-text-link" href="<?php echo appUrl('public/experience.php'); ?>">Full experience timeline <span>→</span></a>
+        <a class="hp-text-link" href="<?php echo appUrl('public/experience.php'); ?>">Full experience timeline</a>
       </div>
     </div>
   </section>
@@ -465,14 +445,11 @@ function hp_exp_when(array $item): string {
     <div class="container">
       <div class="hp-work__header">
         <div>
-          <div class="hp-section-label">
-            <span class="hp-section-label__text">Selected work</span>
-          </div>
-          <h2 class="hp-section-title">Live projects worth opening.</h2>
-          <p class="hp-section-lede">A short cut into the gallery - each one is hosted and ready to explore.</p>
+          <h2 class="hp-section-title">Selected work</h2>
+          <p class="hp-section-lede">Hosted builds ready to open and explore.</p>
         </div>
         <a class="hp-cta hp-cta--primary" href="<?php echo appUrl('public/projects.php'); ?>">
-          All projects <span class="hp-cta-arrow">→</span>
+          All projects
         </a>
       </div>
 
@@ -506,7 +483,7 @@ function hp_exp_when(array $item): string {
               <?php if (!empty($proj['description'])): ?>
                 <span><?php echo htmlspecialchars(hp_short((string) $proj['description'], 110), ENT_QUOTES, 'UTF-8'); ?></span>
               <?php endif; ?>
-              <em><?php echo $external ? 'Launch live →' : 'View in gallery →'; ?></em>
+              <em><?php echo $external ? 'Launch live' : 'View in gallery'; ?></em>
             </div>
           </a>
         <?php endforeach; ?>
@@ -519,9 +496,6 @@ function hp_exp_when(array $item): string {
   <section class="hp-featured">
     <div class="container hp-featured__inner">
       <div class="hp-featured__copy">
-        <div class="hp-section-label">
-          <span class="hp-section-label__text">Selected work</span>
-        </div>
         <h2 class="hp-featured__title"><?php echo htmlspecialchars($featuredProject['title'], ENT_QUOTES, 'UTF-8'); ?></h2>
         <?php if (!empty($featuredProject['description'])): ?>
           <p class="hp-featured__desc"><?php echo htmlspecialchars(hp_short((string) $featuredProject['description'], 220), ENT_QUOTES, 'UTF-8'); ?></p>
@@ -529,10 +503,10 @@ function hp_exp_when(array $item): string {
         <div class="hp-featured__actions">
           <?php if (!empty($featuredProject['url'])): ?>
             <a class="hp-cta hp-cta--primary" href="<?php echo htmlspecialchars($featuredProject['url'], ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer">
-              Launch live <span class="hp-cta-arrow">→</span>
+              Launch live
             </a>
           <?php endif; ?>
-          <a class="hp-text-link" href="<?php echo appUrl('public/projects.php'); ?>">All projects <span>→</span></a>
+          <a class="hp-text-link" href="<?php echo appUrl('public/projects.php'); ?>">All projects</a>
         </div>
       </div>
       <div class="hp-featured__media">
@@ -557,12 +531,9 @@ function hp_exp_when(array $item): string {
   <section class="hp-skills">
     <div class="container hp-skills__inner">
       <div class="hp-skills__copy">
-        <div class="hp-section-label">
-          <span class="hp-section-label__text">Skills</span>
-        </div>
-        <h2 class="hp-section-title">A practical toolkit.</h2>
+        <h2 class="hp-section-title">Skills</h2>
         <p class="hp-section-lede">Languages, data, cloud, and delivery tools I use when shipping systems and teaching others to do the same.</p>
-        <a class="hp-text-link" href="<?php echo appUrl('public/skills.php'); ?>">See full skills list <span>→</span></a>
+        <a class="hp-text-link" href="<?php echo appUrl('public/skills.php'); ?>">See full skills list</a>
       </div>
       <ul class="hp-skills__cloud" aria-label="Highlighted skills">
         <?php foreach ($skillPreview as $skill): ?>
@@ -584,14 +555,11 @@ function hp_exp_when(array $item): string {
     <div class="container">
       <div class="hp-blog__header">
         <div>
-          <div class="hp-section-label">
-            <span class="hp-section-label__text">From the blog</span>
-          </div>
           <h2 class="hp-section-title">Recent writing</h2>
           <p class="hp-section-lede">Notes on reverse engineering, tooling, and how this portfolio is run.</p>
         </div>
         <a class="hp-cta hp-cta--primary" href="<?php echo appUrl('blog.php'); ?>">
-          All posts <span class="hp-cta-arrow">→</span>
+          All posts
         </a>
       </div>
 
@@ -631,7 +599,7 @@ function hp_exp_when(array $item): string {
               <?php if (!empty($post['excerpt'])): ?>
                 <span class="hp-blog__excerpt"><?php echo htmlspecialchars(hp_short((string) $post['excerpt'], 140), ENT_QUOTES, 'UTF-8'); ?></span>
               <?php endif; ?>
-              <em class="hp-blog__go">Read post →</em>
+              <em class="hp-blog__go">Read post</em>
             </div>
           </a>
         <?php endforeach; ?>
@@ -644,18 +612,15 @@ function hp_exp_when(array $item): string {
   <section class="hp-signal">
     <div class="container hp-signal__inner">
       <div class="hp-signal__col">
-        <div class="hp-section-label">
-          <span class="hp-section-label__text">About</span>
-        </div>
-        <h2 class="hp-path__title">Who I am</h2>
+        <h2 class="hp-path__title">About</h2>
         <p class="hp-about-snippet">
           I'm a Computer Scientist, Software Developer, Researcher, and Technology Innovator.
-          This site gathers projects, research, academic work, and ideas into one place -
+          This site gathers projects, research, academic work, and ideas into one place:
           where I've been, and where I'm headed.
         </p>
         <div class="hp-signal__actions">
-          <a class="hp-text-link" href="<?php echo appUrl('public/about.php'); ?>">Read full bio <span>→</span></a>
-          <a class="hp-text-link" href="<?php echo appUrl('public/Sila_Kipng\'etich_Tanui_CV.pdf'); ?>" target="_blank" rel="noopener noreferrer">Download CV <span>→</span></a>
+          <a class="hp-text-link" href="<?php echo appUrl('public/about.php'); ?>">Read full bio</a>
+          <a class="hp-text-link" href="<?php echo appUrl('public/Sila_Kipng\'etich_Tanui_CV.pdf'); ?>" target="_blank" rel="noopener noreferrer">Download CV</a>
         </div>
         <p class="hp-signal__stats">
           <span><strong><?php echo max($totalProjects, 1); ?>+</strong> projects</span>
@@ -670,7 +635,6 @@ function hp_exp_when(array $item): string {
   <section class="hp-cta-strip">
     <div class="container hp-cta-strip__inner">
       <div class="hp-cta-strip__copy">
-        <p class="hp-cta-strip__kicker">Next step</p>
         <h2 class="hp-cta-strip__heading">Let's build something purposeful together.</h2>
         <p class="hp-cta-strip__sub">Whether you are hiring, collaborating, or curious about the work, I would love to hear from you.</p>
         <div class="hp-cta-strip__meta">
@@ -682,7 +646,7 @@ function hp_exp_when(array $item): string {
       </div>
       <div class="hp-cta-strip__actions">
         <a class="hp-cta hp-cta--inverted" href="<?php echo appUrl('public/contact.php'); ?>">
-          Get in Touch <span class="hp-cta-arrow">→</span>
+          Get in Touch
         </a>
         <a class="hp-cta hp-cta--ghost-light" href="<?php echo appUrl('public/Sila_Kipng\'etich_Tanui_CV.pdf'); ?>" target="_blank" rel="noopener noreferrer">
           <i class="fa-solid fa-file-pdf"></i> Download CV
@@ -696,7 +660,7 @@ function hp_exp_when(array $item): string {
 /* ── HERO ───────────────────────────────────────────────── */
 .hp-hero {
   position: relative;
-  min-height: calc(100vh - 116px);
+  min-height: calc(100dvh - 116px);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -762,10 +726,10 @@ function hp_exp_when(array $item): string {
 
 .hp-hero__inner {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: clamp(28px, 4vw, 56px);
   align-items: stretch;
-  min-height: min(66vh, 620px);
+  min-height: min(66dvh, 620px);
 }
 
 .hp-hero__copy {
@@ -860,18 +824,16 @@ function hp_exp_when(array $item): string {
   align-items: center;
   gap: 8px;
   padding: 14px 24px;
-  font-size: 0.8rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.88rem;
+  font-weight: 700;
   text-decoration: none;
-  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
   white-space: nowrap;
 }
 
 .hp-cta--primary {
   background: var(--text);
-  color: #fff;
+  color: var(--on-accent);
   border: 1px solid var(--text);
 }
 
@@ -883,10 +845,9 @@ function hp_exp_when(array $item): string {
 }
 
 .hp-cta--secondary {
-  background: rgba(255, 255, 255, 0.72);
+  background: var(--soft-bg);
   color: var(--text);
-  border: 1px solid rgba(15, 23, 42, 0.16);
-  backdrop-filter: blur(6px);
+  border: 1px solid var(--light-gray);
 }
 
 .hp-cta--secondary:hover {
@@ -975,7 +936,6 @@ function hp_exp_when(array $item): string {
 }
 
 .hp-photo-frame:hover .hp-photo {
-  transform: scale(1.03);
   filter: saturate(1) contrast(1.04);
 }
 
@@ -989,11 +949,9 @@ function hp_exp_when(array $item): string {
   display: flex;
   justify-content: space-between;
   padding: 12px 16px;
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--on-accent);
   background: linear-gradient(180deg, transparent, rgba(15, 23, 42, 0.72));
   pointer-events: none;
 }
@@ -1007,13 +965,9 @@ function hp_exp_when(array $item): string {
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  font-size: 0.66rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.76rem;
+  font-weight: 600;
   color: var(--muted);
-  opacity: 0;
-  animation: hp-fade-in 1s ease 1.1s forwards;
   z-index: 2;
 }
 
@@ -1023,6 +977,11 @@ function hp_exp_when(array $item): string {
   height: 36px;
   background: linear-gradient(to bottom, var(--accent), transparent);
   animation: hp-line-grow 1.5s ease-in-out infinite;
+}
+
+.hp-scroll-indicator:hover .hp-scroll-line,
+.hp-scroll-indicator:focus-within .hp-scroll-line {
+  animation-play-state: paused;
 }
 
 @keyframes hp-line-grow {
@@ -1125,7 +1084,7 @@ function hp_exp_when(array $item): string {
 
 .hp-map__grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1px;
   background: var(--light-gray);
   border: 1px solid var(--light-gray);
@@ -1664,7 +1623,7 @@ function hp_exp_when(array $item): string {
 
 .hp-work__rail {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -1698,8 +1657,8 @@ function hp_exp_when(array $item): string {
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.hp-work__card:hover .hp-work__shot img {
-  transform: scale(1.04);
+.hp-work__card:hover .hp-work__shot {
+  border-color: var(--accent-hover-border);
 }
 
 .hp-work__shot--empty {
@@ -1856,7 +1815,7 @@ function hp_exp_when(array $item): string {
 
 .hp-blog__grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
 
@@ -1893,8 +1852,8 @@ function hp_exp_when(array $item): string {
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.hp-blog__card:hover .hp-blog__media img {
-  transform: scale(1.04);
+.hp-blog__card:hover .hp-blog__media {
+  border-bottom-color: var(--accent-hover-border);
 }
 
 .hp-blog__media--empty {
@@ -2068,16 +2027,16 @@ function hp_exp_when(array $item): string {
 
 /* Responsive */
 @media (max-width: 1100px) {
-  .hp-map__grid { grid-template-columns: 1fr 1fr; }
-  .hp-work__rail { grid-template-columns: 1fr 1fr; }
-  .hp-blog__grid { grid-template-columns: 1fr 1fr; }
+  .hp-map__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hp-work__rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hp-blog__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 900px) {
   .hp-hero { min-height: 0; }
 
   .hp-hero__inner {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 28px;
     min-height: 0;
   }
@@ -2141,7 +2100,7 @@ function hp_exp_when(array $item): string {
   .hp-map__grid,
   .hp-work__rail,
   .hp-blog__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .hp-cta { width: 100%; justify-content: center; }

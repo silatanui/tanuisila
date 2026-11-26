@@ -172,6 +172,7 @@ $hasPublicDesigns = graphicDesignsCount($pdo) > 0;
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title><?php echo htmlspecialchars($settings['site_title'] ?? $profile['full_name']); ?></title>
+  <meta name="description" content="<?php echo htmlspecialchars($profile['summary'] ?: $profile['bio']); ?>">
   <link rel="icon" href="<?php echo appUrl('public/logo_with_bg.jpg'); ?>?v=<?php echo @filemtime(__DIR__ . '/logo_with_bg.jpg'); ?>">
   <meta property="og:title" content="<?php echo htmlspecialchars($profile['full_name']); ?> - Portfolio">
   <meta property="og:description" content="<?php echo htmlspecialchars($profile['summary'] ?: $profile['bio']); ?>">
@@ -222,27 +223,20 @@ $hasPublicDesigns = graphicDesignsCount($pdo) > 0;
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 0 18px;
+      padding: 0 16px;
       height: 44px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.4);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.68);
       border-right: 1px solid rgba(255,255,255,0.07);
       white-space: nowrap;
     }
     .tb__dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       background: #22c55e;
       border-radius: 50%;
       flex-shrink: 0;
-      animation: tb-pulse 2s ease-in-out infinite;
-    }
-    @keyframes tb-pulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0.55); }
-      50%       { box-shadow: 0 0 0 5px rgba(34,197,94,0); }
     }
     .tb__item {
       display: flex;
@@ -1056,5 +1050,5 @@ $hasPublicDesigns = graphicDesignsCount($pdo) > 0;
         </span>
       </span>
     <?php endif; ?>
-    <a class="sh__drop-foot" role="menuitem" href="<?php echo appUrl('projects.php'); ?>">Browse all projects →</a>
+    <a class="sh__drop-foot" role="menuitem" href="<?php echo appUrl('projects.php'); ?>">Browse all projects</a>
   </div>
