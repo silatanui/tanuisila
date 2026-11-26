@@ -45,6 +45,33 @@ function fetchGraphicDesigns(PDO $pdo): array
     }
 }
 
+/**
+ * Number of published designs. Used to decide whether the public gallery is visible.
+ */
+function graphicDesignsCount(PDO $pdo): int
+{
+    try {
+        ensureGraphicDesignsTable($pdo);
+        return (int) $pdo->query('SELECT COUNT(*) FROM graphic_designs')->fetchColumn();
+    } catch (Throwable $e) {
+        return 0;
+    }
+}
+
+/**
+ * Application base path (without a trailing slash), mirroring appBasePath() in public/header.php.
+ * Kept separate so it can be used before the header is rendered.
+ */
+function designsAppBase(): string
+{
+    $dir = str_replace('\\', '/', dirname((string) ($_SERVER['SCRIPT_NAME'] ?? '/index.php')));
+    $dir = rtrim($dir, '/');
+    if (substr($dir, -7) === '/public') {
+        $dir = substr($dir, 0, -7);
+    }
+    return ($dir === '' || $dir === '.') ? '' : $dir;
+}
+
 function designResolveImageUrl(string $rawImage, bool $forAdmin = false): string
 {
     $raw = trim($rawImage);

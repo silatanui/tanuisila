@@ -1,7 +1,15 @@
 <?php
+require_once __DIR__ . '/../config/config.php';
+require_once __DIR__ . '/../includes/designs.php';
+
+// The gallery stays hidden until at least one design is published from the admin Designs page.
+if (graphicDesignsCount($pdo) === 0) {
+    header('Location: ' . designsAppBase() . '/', true, 302);
+    exit;
+}
+
 $activePage = 'designs';
 require_once __DIR__ . '/header.php';
-require_once __DIR__ . '/../includes/designs.php';
 
 $designs = fetchGraphicDesigns($pdo);
 $designCount = count($designs);
@@ -411,13 +419,7 @@ foreach ($designs as $d) {
       </div>
     <?php endif; ?>
 
-    <?php if (empty($lightboxItems)): ?>
-      <div class="dg-empty">
-        <i class="fa-solid fa-palette" aria-hidden="true"></i>
-        <h2>Design gallery is ready</h2>
-        <p>New computer graphic designs will appear here as soon as they are published from the admin cockpit.</p>
-      </div>
-    <?php else: ?>
+    <?php if (!empty($lightboxItems)): ?>
       <div class="dg-grid" id="dg-grid">
         <?php foreach ($lightboxItems as $idx => $item): ?>
           <article

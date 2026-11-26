@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../config/config.php';
+require_once __DIR__ . '/../includes/designs.php';
 require_once __DIR__ . '/../includes/education.php';
 require_once __DIR__ . '/../includes/media.php';
 require_once __DIR__ . '/../includes/analytics.php';
@@ -161,6 +162,9 @@ if (!isset($activePage)) {
 }
 
 trackSitePageView($pdo, (string) $activePage);
+
+// Show the Designs navigation links only when at least one design has been published.
+$hasPublicDesigns = graphicDesignsCount($pdo) > 0;
 ?>
 <!doctype html>
 <html lang="en">
@@ -920,7 +924,9 @@ trackSitePageView($pdo, (string) $activePage);
             </button>
           </div>
         </div>
+        <?php if ($hasPublicDesigns): ?>
         <a href="<?php echo appUrl('designs.php'); ?>"    class="sh__nav-link <?php echo $activePage === 'designs'    ? 'active' : ''; ?>"><i class="fa-solid fa-palette"></i> Designs</a>
+        <?php endif; ?>
         <a href="<?php echo appUrl('blog.php'); ?>"       class="sh__nav-link <?php echo $activePage === 'blog'       ? 'active' : ''; ?>"><i class="fa-solid fa-pen-nib"></i> Blog</a>
       </nav>
 
@@ -983,7 +989,9 @@ trackSitePageView($pdo, (string) $activePage);
         <?php endif; ?>
         <a href="<?php echo appUrl('projects.php'); ?>">Browse all projects</a>
       </div>
+      <?php if ($hasPublicDesigns): ?>
       <a href="<?php echo appUrl('designs.php'); ?>"    class="sh__drawer-link <?php echo $activePage === 'designs'    ? 'active' : ''; ?>"><i class="fa-solid fa-palette"></i> Designs</a>
+      <?php endif; ?>
       <a href="<?php echo appUrl('blog.php'); ?>"       class="sh__drawer-link <?php echo $activePage === 'blog'       ? 'active' : ''; ?>"><i class="fa-solid fa-pen-nib"></i> Blog</a>
       <a href="<?php echo appUrl('contact.php'); ?>"    class="sh__drawer-link <?php echo $activePage === 'contact'    ? 'active' : ''; ?>"><i class="fa-solid fa-paper-plane"></i> Contact</a>
       <div class="sh__drawer-divider"></div>
