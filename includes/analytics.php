@@ -851,7 +851,7 @@ function analyticsTopProjects(PDO $pdo, int $limit = 12): array
 function analyticsKnownPageKeys(): array
 {
     return [
-        'home', 'about', 'education', 'experience', 'skills', 'projects',
+        'home', 'about', 'education', 'experience', 'skills', 'projects', 'designs',
         'blog', 'research', 'contact', 'publications', 'lab', 'saas', 'now',
         'tools', 'uses', 'reading', 'guestbook', 'faq', 'talks', 'friends',
         'oss', 'resources', 'changelog', 'colophon', 'sitemap',
@@ -890,6 +890,7 @@ function analyticsPageKeyLabel(string $pageKey): string
         'experience' => 'Experience',
         'skills' => 'Skills',
         'projects' => 'Projects',
+        'designs' => 'Designs',
         'blog' => 'Blog',
         'research' => 'Research',
         'contact' => 'Contact',
@@ -1089,6 +1090,7 @@ function analyticsNormalizeLandingLabel(string $path): string
         'experience' => 'Experience',
         'skills' => 'Skills',
         'projects' => 'Projects',
+        'designs' => 'Designs',
         'blog' => 'Blog',
         'post' => 'Blog post',
         'research' => 'Research',

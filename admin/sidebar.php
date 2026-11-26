@@ -26,6 +26,7 @@ function renderSidebar($active = '') {
             'links' => [
                 'blog.php' => ['icon' => 'fa-pen-nib', 'label' => 'Blog posts', 'hint' => 'Essays'],
                 'projects.php' => ['icon' => 'fa-rocket', 'label' => 'Projects', 'hint' => 'Portfolio'],
+                'designs.php' => ['icon' => 'fa-palette', 'label' => 'Designs', 'hint' => 'Graphics'],
                 'research_projects.php' => ['icon' => 'fa-flask', 'label' => 'Research', 'hint' => 'Labs'],
                 'publications.php' => ['icon' => 'fa-book-open', 'label' => 'Publications', 'hint' => 'Writing'],
             ],

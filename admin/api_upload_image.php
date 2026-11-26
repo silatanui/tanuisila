@@ -28,6 +28,9 @@ $type = preg_replace('/[^a-z0-9_-]/i', '', $_POST['type'] ?? 'blog');
 if ($type === 'projects' || $type === 'project') {
     $folder = 'projects';
     $prefix = 'project-';
+} elseif ($type === 'designs' || $type === 'design') {
+    $folder = 'designs';
+    $prefix = 'design-';
 } else {
     $folder = 'blog';
     $prefix = 'blog-';

@@ -920,6 +920,7 @@ trackSitePageView($pdo, (string) $activePage);
             </button>
           </div>
         </div>
+        <a href="<?php echo appUrl('designs.php'); ?>"    class="sh__nav-link <?php echo $activePage === 'designs'    ? 'active' : ''; ?>"><i class="fa-solid fa-palette"></i> Designs</a>
         <a href="<?php echo appUrl('blog.php'); ?>"       class="sh__nav-link <?php echo $activePage === 'blog'       ? 'active' : ''; ?>"><i class="fa-solid fa-pen-nib"></i> Blog</a>
       </nav>
 
@@ -982,6 +983,7 @@ trackSitePageView($pdo, (string) $activePage);
         <?php endif; ?>
         <a href="<?php echo appUrl('projects.php'); ?>">Browse all projects</a>
       </div>
+      <a href="<?php echo appUrl('designs.php'); ?>"    class="sh__drawer-link <?php echo $activePage === 'designs'    ? 'active' : ''; ?>"><i class="fa-solid fa-palette"></i> Designs</a>
       <a href="<?php echo appUrl('blog.php'); ?>"       class="sh__drawer-link <?php echo $activePage === 'blog'       ? 'active' : ''; ?>"><i class="fa-solid fa-pen-nib"></i> Blog</a>
       <a href="<?php echo appUrl('contact.php'); ?>"    class="sh__drawer-link <?php echo $activePage === 'contact'    ? 'active' : ''; ?>"><i class="fa-solid fa-paper-plane"></i> Contact</a>
       <div class="sh__drawer-divider"></div>
